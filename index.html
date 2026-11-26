@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Escape Road 2</title>
 
 <style>
@@ -17,36 +18,18 @@ html, body {
     width: 100%;
     height: 100%;
     overflow: hidden;
-    background: #080b16;
-    font-family: Arial, sans-serif;
+    background: #000;
 }
 
 #gameFrame {
-    width: 100%;
-    height: 100%;
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
     border: none;
     display: block;
 }
-
-#fullscreen {
-    position: fixed;
-    top: 15px;
-    right: 15px;
-    z-index: 10;
-    padding: 11px 17px;
-    border: 1px solid #348cff;
-    border-radius: 10px;
-    background: rgba(10, 25, 55, 0.85);
-    color: white;
-    cursor: pointer;
-    font-size: 14px;
-    backdrop-filter: blur(10px);
-}
-
-#fullscreen:hover {
-    background: #1765c9;
-}
-
 </style>
 </head>
 
@@ -58,26 +41,6 @@ html, body {
     allow="autoplay; fullscreen; gamepad"
     allowfullscreen>
 </iframe>
-
-<button id="fullscreen" onclick="toggleFullscreen()">
-    ⛶ Fullscreen
-</button>
-
-<script>
-function toggleFullscreen() {
-    if (!document.fullscreenElement) {
-        document.documentElement.requestFullscreen();
-    } else {
-        document.exitFullscreen();
-    }
-}
-
-document.addEventListener("keydown", function(e) {
-    if (e.key.toLowerCase() === "f") {
-        toggleFullscreen();
-    }
-});
-</script>
 
 </body>
 </html>
